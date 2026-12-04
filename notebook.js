@@ -1,7 +1,7 @@
 // Set this to your Formspree form URL to collect responses.
 const submissionEndpoint = "";
 const storageKey = "teacher-reading-notebook-v1";
-const articleIds = Object.keys(articles);
+const articleIds = ["ai", "vr"];
 const get = id => document.getElementById(id);
 
 function readDraft() {
@@ -12,7 +12,7 @@ function readDraft() {
   }
 }
 
-const draft = { name: "", active: "vr", tracks: {}, comments: "", submittedAt: null, ...readDraft() };
+const draft = { name: "", active: articleIds[0], tracks: {}, comments: "", submittedAt: null, ...readDraft() };
 if (!articleIds.includes(draft.active)) draft.active = articleIds[0];
 
 function saveDraft() {
