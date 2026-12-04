@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reading notebook for teachers to reflect on two articles about technology in education.">
+  <title>Teacher Reading Notebook</title>
+  <link rel="stylesheet" href="notebook.css">
+  <script src="articles.js" defer></script>
+  <script src="notebook.js" defer></script>
+</head>
+<body>
+  <main class="notebook">
+    <div class="binding" aria-hidden="true"></div>
+    <header class="cover">
+      <p class="eyebrow">Professional learning</p>
+      <h1>Teacher Reading Notebook</h1>
+      <p>Read two articles about technology in education. Choose one sentence from each and write a short response.</p>
+    </header>
+
+    <div class="paper">
+      <noscript><p>Enable JavaScript to use this notebook.</p></noscript>
+      <form id="sign-in">
+        <label for="teacher-name">Your first name</label>
+        <div class="name-row">
+          <input id="teacher-name" name="teacher" autocomplete="given-name" placeholder="First name only" maxlength="120" required>
+          <button class="primary" type="submit">Open notebook</button>
+        </div>
+      </form>
+
+      <div id="activity" hidden>
+        <div class="reader-bar">
+          <p id="reader"></p>
+          <p id="progress" role="status"></p>
+        </div>
+        <nav class="tabs" aria-label="Choose an article">
+          <button type="button" data-article="vr" aria-pressed="true">1. Virtual reality <span aria-hidden="true"></span><span class="visually-hidden"></span></button>
+          <button type="button" data-article="ai" aria-pressed="false">2. AI lesson planning <span aria-hidden="true"></span><span class="visually-hidden"></span></button>
+        </nav>
+        <article aria-labelledby="article-title">
+          <p id="source" class="eyebrow"></p>
+          <h2 id="article-title" tabindex="-1"></h2>
+          <p class="instruction">Click or tap a sentence to leave a track.</p>
+          <div id="passage"></div>
+          <p><a id="source-link" target="_blank" rel="noopener noreferrer">Read the full article <span class="visually-hidden">(opens in a new tab)</span></a></p>
+          <div id="track" class="track" hidden>
+            <div class="track-heading">
+              <h3>Your track</h3>
+              <button id="edit-track" class="text-button" type="button">Edit response</button>
+            </div>
+            <blockquote id="saved-sentence"></blockquote>
+            <p id="saved-response"></p>
+          </div>
+          <button id="next-article" class="secondary" type="button" hidden></button>
+        </article>
+
+        <form id="finish">
+          <label for="comments" class="comments-label">Additional thoughts <span>(optional)</span></label>
+          <textarea id="comments" rows="3" maxlength="4000" placeholder="Anything else you’d like to add?"></textarea>
+          <p id="submit-help" class="instruction"></p>
+          <button id="submit" class="primary" type="submit" disabled>Submit my tracks</button>
+          <p id="submission-status" role="status"></p>
+          <button id="download" class="secondary" type="button" hidden>Download a copy</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="track-form">
+      <h2 id="editor-title">Leave a track</h2>
+      <blockquote id="selected-sentence"></blockquote>
+      <label for="stem">Choose a sentence stem</label>
+      <select id="stem" required>
+        <option value="">Choose a stem</option>
+        <option>I wonder why</option>
+        <option>This is important because</option>
+        <option>This makes me feel</option>
+        <option>I don’t agree because</option>
+        <option>I was surprised that</option>
+      </select>
+      <label for="response">Your response</label>
+      <textarea id="response" rows="4" maxlength="2000" required></textarea>
+      <div class="dialog-actions">
+        <button id="cancel" class="secondary" type="button">Cancel</button>
+        <button class="primary" type="submit">Save track</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
