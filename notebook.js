@@ -46,11 +46,13 @@ function openNotebook() {
 }
 
 function render() {
-  summary.hidden = true;
-  summaryTab.setAttribute("aria-pressed", "false");
-  get("reading-article").hidden = false;
-  get("finish").hidden = false;
-  get("next-summary").hidden = draft.active !== articleIds.at(-1);
+  if (summary) {
+    summary.hidden = true;
+    summaryTab.setAttribute("aria-pressed", "false");
+    get("reading-article").hidden = false;
+    get("finish").hidden = false;
+    get("next-summary").hidden = draft.active !== articleIds.at(-1);
+  }
   const article = articles[draft.active];
   const track = draft.tracks[draft.active];
   for (const tab of tabs) {
@@ -106,7 +108,7 @@ function renderProgress() {
 }
 
 function selectArticle(id) {
-  if (sending || (id === draft.active && summary.hidden)) return;
+  if (sending || (id === draft.active && summary?.hidden !== false)) return;
   draft.active = id;
   saveDraft();
   render();
@@ -181,8 +183,8 @@ signIn.addEventListener("submit", event => {
 });
 
 for (const tab of tabs) tab.addEventListener("click", () => selectArticle(tab.dataset.article));
-summaryTab.addEventListener("click", openSummary);
-get("next-summary").addEventListener("click", openSummary);
+summaryTab?.addEventListener("click", openSummary);
+get("next-summary")?.addEventListener("click", openSummary);
 get("edit-track").addEventListener("click", event => editTrack(draft.tracks[draft.active].sentence, event.currentTarget));
 get("cancel").addEventListener("click", () => editor.close());
 editor.addEventListener("close", () => {
