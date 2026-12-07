@@ -33,11 +33,15 @@
           <p id="reader"></p>
           <p id="progress" role="status"></p>
         </div>
-        <nav class="tabs" aria-label="Choose an article">
-          <button type="button" data-article="ai" aria-pressed="true">1. AI lesson planning <span aria-hidden="true"></span><span class="visually-hidden"></span></button>
-          <button type="button" data-article="vr" aria-pressed="false">2. Virtual reality <span aria-hidden="true"></span><span class="visually-hidden"></span></button>
+        <nav aria-labelledby="contents-title">
+          <h2 id="contents-title" class="eyebrow">Table of contents</h2>
+          <ol class="tabs">
+            <li><button type="button" data-article="ai" aria-pressed="true">1. AI lesson planning <span aria-hidden="true"></span><span class="visually-hidden"></span></button></li>
+            <li><button type="button" data-article="vr" aria-pressed="false">2. Virtual reality <span aria-hidden="true"></span><span class="visually-hidden"></span></button></li>
+            <li><button id="summary-tab" type="button" aria-pressed="false">3. Workshop summary</button></li>
+          </ol>
         </nav>
-        <article aria-labelledby="article-title">
+        <article id="reading-article" aria-labelledby="article-title">
           <p id="source" class="eyebrow"></p>
           <h2 id="article-title" tabindex="-1"></h2>
           <p class="instruction">Click or tap a sentence to leave a track.</p>
@@ -61,7 +65,77 @@
           <button id="submit" class="primary" type="submit" disabled>Submit my tracks</button>
           <p id="submission-status" role="status"></p>
           <button id="download" class="secondary" type="button" hidden>Download a copy</button>
+          <button id="next-summary" class="secondary" type="button" hidden>Read the workshop summary</button>
         </form>
+
+        <article id="summary" aria-labelledby="summary-title" hidden>
+          <p class="eyebrow">Optima Academy Online / High School</p>
+          <h2 id="summary-title" tabindex="-1">Workshop summary</h2>
+          <p class="instruction">AI lesson planning and virtual reality instruction</p>
+
+          <section class="summary-section" aria-labelledby="summary-key-points">
+            <h3 id="summary-key-points">Key points from the articles</h3>
+            <div class="summary-grid">
+              <section class="summary-card">
+                <p class="eyebrow">Article 1 / AI</p>
+                <h4>With AI Lessons, Students Sense Your Absence</h4>
+                <dl>
+                  <dt>Student engagement</dt>
+                  <dd>Students found AI-generated lessons less engaging and less important than teacher-planned lessons.</dd>
+                  <dt>Teacher involvement</dt>
+                  <dd>Teachers often stopped after generating a lesson. Student interest fell as teachers gave AI more control.</dd>
+                  <dt>A detectable difference</dt>
+                  <dd>Students responded differently even without being told how the lessons were planned.</dd>
+                </dl>
+              </section>
+              <section class="summary-card">
+                <p class="eyebrow">Article 2 / VR</p>
+                <h4>Virtual reality is beneficial for remote instruction, says study, but there’s a time limit</h4>
+                <dl>
+                  <dt>Social presence</dt>
+                  <dd>VR can help students feel present with peers and instructors in a remote class.</dd>
+                  <dt>Time in VR</dt>
+                  <dd>Some benefits, including social presence with peers and perceived competence, began to decline after about 45 minutes on average.</dd>
+                  <dt>Access</dt>
+                  <dd>The article encourages helping new users acclimate and offering ways to participate without a headset.</dd>
+                </dl>
+              </section>
+            </div>
+          </section>
+
+          <section class="summary-section" aria-labelledby="summary-takeaways">
+            <h3 id="summary-takeaways">Teacher feedback and takeaways</h3>
+            <div class="summary-grid">
+              <section class="summary-card">
+                <h4>AI in teaching</h4>
+                <dl>
+                  <dt>Where AI helps</dt>
+                  <dd>Teachers use it to clarify directions, organize ideas, draft materials, and spot what needs reteaching.</dd>
+                  <dt>Where judgment matters</dt>
+                  <dd>Quiz drafts save time for some teachers. Others spend time revising them to match what was taught.</dd>
+                  <dt>Teacher and student voice</dt>
+                  <dd>Teachers discussed modeling transparent AI use and wondered how students and teachers recognize AI-generated work.</dd>
+                </dl>
+              </section>
+              <section class="summary-card">
+                <h4>VR in instruction</h4>
+                <dl>
+                  <dt>Give VR a clear purpose</dt>
+                  <dd>Collaboration and group critiques give students a reason to use VR. Students push back when the purpose is unclear.</dd>
+                  <dt>Consider the whole day</dt>
+                  <dd>Teachers asked how headset time adds up when students use VR in several classes on the same day.</dd>
+                  <dt>Plan for access</dt>
+                  <dd>Technical difficulties and platform limitations can affect participation. Teachers valued ways to join without a headset.</dd>
+                </dl>
+              </section>
+            </div>
+          </section>
+
+          <section class="summary-section track" aria-labelledby="summary-future">
+            <h3 id="summary-future">For future lessons</h3>
+            <p>Review AI drafts against the lesson goal. When planning VR, decide what students will do together, how long they need in the headset, and how they can participate if access is limited.</p>
+          </section>
+        </article>
       </div>
     </div>
   </main>

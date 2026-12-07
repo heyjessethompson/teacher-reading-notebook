@@ -24,6 +24,8 @@ function saveDraft() {
 }
 
 const tabs = Array.from(document.querySelectorAll("[data-article]"));
+const summary = get("summary");
+const summaryTab = get("summary-tab");
 const signIn = get("sign-in");
 const nameField = get("teacher-name");
 const comments = get("comments");
@@ -44,6 +46,11 @@ function openNotebook() {
 }
 
 function render() {
+  summary.hidden = true;
+  summaryTab.setAttribute("aria-pressed", "false");
+  get("reading-article").hidden = false;
+  get("finish").hidden = false;
+  get("next-summary").hidden = draft.active !== articleIds.at(-1);
   const article = articles[draft.active];
   const track = draft.tracks[draft.active];
   for (const tab of tabs) {
@@ -99,11 +106,21 @@ function renderProgress() {
 }
 
 function selectArticle(id) {
-  if (id === draft.active || sending) return;
+  if (sending || (id === draft.active && summary.hidden)) return;
   draft.active = id;
   saveDraft();
   render();
   get("article-title").focus();
+}
+
+function openSummary() {
+  if (sending || !summary.hidden) return;
+  for (const tab of tabs) tab.setAttribute("aria-pressed", "false");
+  summaryTab.setAttribute("aria-pressed", "true");
+  get("reading-article").hidden = true;
+  get("finish").hidden = true;
+  summary.hidden = false;
+  get("summary-title").focus();
 }
 
 function editTrack(sentence, trigger) {
@@ -164,6 +181,8 @@ signIn.addEventListener("submit", event => {
 });
 
 for (const tab of tabs) tab.addEventListener("click", () => selectArticle(tab.dataset.article));
+summaryTab.addEventListener("click", openSummary);
+get("next-summary").addEventListener("click", openSummary);
 get("edit-track").addEventListener("click", event => editTrack(draft.tracks[draft.active].sentence, event.currentTarget));
 get("cancel").addEventListener("click", () => editor.close());
 editor.addEventListener("close", () => {
